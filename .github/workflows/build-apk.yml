@@ -50,6 +50,30 @@ jobs:
           fi
           npx cap sync android
 
+      - name: Apply custom app icon from repo if present
+        run: |
+          ICON_SRC=""
+          for f in icon.png app-icon.png assets/icon.png; do
+            if [ -f "$f" ]; then
+              ICON_SRC="$f"
+              break
+            fi
+          done
+
+          if [ -n "$ICON_SRC" ]; then
+            echo "Applying custom icon from: $ICON_SRC"
+            RES_DIR="android/app/src/main/res"
+            for d in "$RES_DIR"/mipmap-*; do
+              if [ -d "$d" ]; then
+                cp "$ICON_SRC" "$d/ic_launcher.png"
+                cp "$ICON_SRC" "$d/ic_launcher_round.png"
+                cp "$ICON_SRC" "$d/ic_launcher_foreground.png"
+              fi
+            done
+          else
+            echo "No custom icon found (icon.png). Using default icon."
+          fi
+
       - name: Build Debug APK
         run: |
           cd android
