@@ -22,8 +22,9 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .pri:hover{filter:brightness(1.06)}
 .dng{color:var(--red);background:#ff6b7a14;border-color:#ff6b7a38}
 label{font-size:12.5px;color:var(--mut);display:block;margin-bottom:5px;font-weight:700}
-.logo{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#f8ce69,#d89426);color:#1b1404;font-weight:800;font-size:20px;display:grid;place-items:center;box-shadow:0 10px 26px #f0b94a38}
-.logo.s{width:38px;height:38px;font-size:15px;border-radius:11px}
+.logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#f8ce69,#d89426);color:#1b1404;font-weight:800;font-size:20px;display:grid;place-items:center;box-shadow:0 10px 26px #f0b94a38;overflow:hidden;position:relative}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.logo.s{width:40px;height:40px;font-size:15px;border-radius:11px}
 .brand{font-weight:800;font-size:19px;line-height:1.25}.brand small{display:block;color:var(--mut);font-size:12px;font-weight:500;margin-top:2px}
 
 #login{
@@ -155,7 +156,9 @@ canvas,svg{max-width:100%}
 <form id="login" onsubmit="return doLogin(event)">
   <div class="login-box">
     <div class="login-head">
-      <div class="logo">ميزان</div>
+      <div class="logo">
+        <img src="icon.png" alt="ميزانيتي E2" onerror="this.remove();this.parentElement.textContent='ميزان'">
+      </div>
       <div class="brand">ميزانيتي<small>نظام ذكي لإدارة الإيرادات والمصاريف</small></div>
     </div>
     <div id="lnw" style="display:none"><label>الاسم</label><input id="ln"></div>
@@ -174,10 +177,15 @@ canvas,svg{max-width:100%}
 
 <div id="app">
   <nav>
-    <div class="bw"><div class="logo s">ميزان</div><div class="brand">ميزانيتي<small>إدارة الإيرادات والمصاريف</small></div></div>
+    <div class="bw">
+      <div class="logo s">
+        <img src="icon.png" alt="ميزانيتي E2" onerror="this.remove();this.parentElement.textContent='ميزان'">
+      </div>
+      <div class="brand">ميزانيتي<small>إدارة الإيرادات والمصاريف</small></div>
+    </div>
     <button data-v="home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>الحركات</span></button>
     <button data-v="periods" onclick="go('periods')"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>الفترات</span></button>
-    <button data-v="wallets" onclick="go('wallets')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>الإعدادات</span></button>
+    <button data-v="wallets" onclick="go('wallets')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>الإعدادات</span></button>
     <button data-v="users" id="nu" onclick="go('users')" style="display:none"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M17 4.5a3.5 3.5 0 0 1 0 7M22 20c0-2.8-1.8-4.8-4.5-5.6"/></svg><span>المستخدمون</span></button>
     <button data-v="support" id="ns" onclick="go('support')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg><span id="nst">طلب دعم</span></button>
     <div class="sp"></div>
@@ -202,7 +210,6 @@ if (!firebase.apps.length) {
 }
 const db = firebase.database();
 
-// التحديث التلقائي من مستودع GitHub بمقارنة إصدار package.json
 if (localStorage.getItem('e2_mizanity_reloaded') === 'true') {
   localStorage.removeItem('e2_mizanity_reloaded');
 } else {
@@ -240,7 +247,6 @@ async function checkGitHubUpdate() {
   } catch (_) {}
 }
 
-// برمجة نظام ميزانيتي
 const SESSION_KEY = "mizanity_session_v1";
 const stayEl = document.getElementById("stayLogged");
 stayEl.addEventListener("change", () => {
@@ -252,7 +258,7 @@ stayEl.addEventListener("change", () => {
 });
 
 let S = {user: null, data: null, pid: null, view: "home", chartSort: "desc"};
-let refData = null, refReq = null, reqs = [], charts = [], lastHomeKey = "";
+let refData = null, refReq = null, reqs = [], charts = [], lastHomeKey = "", activeDataPath = "mizanity/data";
 
 const toast = (m, t = 2500) => {
   const e = document.getElementById("toast");
@@ -304,50 +310,90 @@ const seed = () => ({
   notes: ""
 });
 
+function toArr(val) {
+  if (Array.isArray(val)) return val.filter(Boolean);
+  if (val && typeof val === "object") return Object.values(val).filter(Boolean);
+  return [];
+}
+
 function norm(d) {
   d = d && typeof d === "object" ? d : {};
   const def = seed();
-  d.users = Array.isArray(d.users) && d.users.length ? d.users : def.users;
-  d.users.forEach(u => {
+  const rawUsers = toArr(d.users);
+  d.users = rawUsers.length ? rawUsers.map((u, i) => ({...u})) : def.users;
+  d.users.forEach((u, i) => {
+    u.id = String(u.id || u.username || ("u_" + i)).trim();
     u.username = String(u.username || u.mobile || u.id || "").trim().toLowerCase();
     u.name = String(u.name || u.username || "مستخدم").trim();
-    u.pass = String(u.pass ?? "");
+    u.pass = String(u.pass ?? "").trim();
     u.role = u.role === "admin" ? "admin" : "user";
   });
-  d.wallets = Array.isArray(d.wallets) && d.wallets.length ? d.wallets : def.wallets;
-  d.wallets.forEach(w => { w.name = String(w.name || "وسيلة").trim(); w.opening = round2(w.opening); });
-  d.periods = Array.isArray(d.periods) && d.periods.length ? d.periods : def.periods;
-  d.periods.forEach(p => {
+  const rawWallets = toArr(d.wallets);
+  d.wallets = rawWallets.length ? rawWallets.map((w, i) => ({...w})) : def.wallets;
+  d.wallets.forEach((w, i) => {
+    w.id = String(w.id || ("w_" + i)).trim();
+    w.name = String(w.name || "وسيلة").trim();
+    w.opening = round2(w.opening);
+  });
+  const rawPeriods = toArr(d.periods);
+  d.periods = rawPeriods.length ? rawPeriods.map((p, i) => ({...p})) : def.periods;
+  d.periods.forEach((p, i) => {
+    p.id = String(p.id || ("p_" + i)).trim();
     p.name = String(p.name || "فترة").trim();
     p.start = p.start || "";
     p.end = p.end || "";
     p.closed = !!p.closed;
     p.closing = p.closing || null;
   });
-  d.txs = Array.isArray(d.txs) ? d.txs : [];
+  d.txs = toArr(d.txs).map((t, i) => ({...t, id: String(t.id || ("t_" + i))}));
   d.notes = String(d.notes || "");
   return d;
 }
 
-const save = () => db.ref("mizanity/data").set(norm(S.data));
+async function fetchDatabasePayload() {
+  const snap = await db.ref("mizanity/data").get();
+  if (snap.exists()) {
+    const val = snap.val();
+    const parsed = norm(val);
+    const hasUsers = Array.isArray(val?.users) ? val.users.length > 0 : !!(val?.users && Object.keys(val.users).length);
+    if (hasUsers) {
+      activeDataPath = "mizanity/data";
+      return {data: parsed, exists: true};
+    }
+  }
+
+  const rootSnap = await db.ref("/").get();
+  if (rootSnap.exists()) {
+    const rv = rootSnap.val();
+    const candidate = rv?.mizanity?.data || rv?.data || rv;
+    const hasRootUsers = Array.isArray(candidate?.users) ? candidate.users.length > 0 : !!(candidate?.users && Object.keys(candidate.users).length);
+    if (hasRootUsers) {
+      activeDataPath = rv?.mizanity?.data ? "mizanity/data" : (rv?.data ? "data" : "/");
+      return {data: norm(candidate), exists: true};
+    }
+  }
+
+  activeDataPath = "mizanity/data";
+  return {data: seed(), exists: snap.exists()};
+}
+
+const save = () => db.ref(activeDataPath === "/" ? "mizanity/data" : activeDataPath).set(norm(S.data));
 const saveReq = () => db.ref("mizanity/requests").set(reqs);
 
 async function doLogin(e) {
   e.preventDefault();
-  const u = lm.value.trim().toLowerCase(), p = lp.value, n = ln.value.trim(), b = lb;
+  const u = lm.value.trim().toLowerCase(), p = lp.value.trim(), n = ln.value.trim(), b = lb;
   if (!/^[a-z0-9._-]{2,30}$/.test(u)) {
     lerr.textContent = "اسم المستخدم يجب أن يكون حروفاً إنجليزية وأرقاماً (بدون مسافات أو رموز عربية)";
     return false;
   }
   b.disabled = true; lerr.textContent = "";
   try {
-    let snap = await db.ref("mizanity/data").get();
-    if (!snap.exists()) {
-      const init = seed();
-      await db.ref("mizanity/data").set(init);
-      snap = await db.ref("mizanity/data").get();
+    let {data, exists} = await fetchDatabasePayload();
+    if (!exists) {
+      await db.ref("mizanity/data").set(data);
+      activeDataPath = "mizanity/data";
     }
-    const data = norm(snap.val());
     const isReg = lnw.style.display !== "none";
     if (isReg) {
       if (data.users.some(x => x.username === u)) {
@@ -355,10 +401,10 @@ async function doLogin(e) {
       }
       const nu = {id: uid("u"), name: n || u, username: u, pass: p, role: "user"};
       data.users.push(nu);
-      await db.ref("mizanity/data").set(data);
+      await db.ref(activeDataPath === "/" ? "mizanity/data" : activeDataPath).set(data);
       enter(nu, data);
     } else {
-      const found = data.users.find(x => x.username === u && x.pass === p);
+      const found = data.users.find(x => x.username === u && String(x.pass ?? "").trim() === p);
       if (!found) {
         lerr.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة"; b.disabled = false; return false;
       }
@@ -389,11 +435,14 @@ function enter(user, data) {
 function bindRealtime() {
   if (refData) refData.off();
   if (refReq) refReq.off();
-  refData = db.ref("mizanity/data");
+  refData = db.ref(activeDataPath);
   refData.on("value", snap => {
     if (!snap.exists() || !S.user) return;
-    S.data = norm(snap.val());
-    const me = S.data.users.find(x => x.id === S.user.id);
+    const raw = snap.val();
+    const candidate = activeDataPath === "/" ? (raw?.mizanity?.data || raw?.data || raw) : raw;
+    if (!candidate || typeof candidate !== "object") return;
+    S.data = norm(candidate);
+    const me = S.data.users.find(x => x.id === S.user.id || x.username === S.user.username);
     if (!me) { logout(); return; }
     S.user = me;
     saveSession(me);
@@ -1035,7 +1084,7 @@ function addUser(e) {
   const u = uUser.value.trim().toLowerCase();
   if (!/^[a-z0-9._-]{2,30}$/.test(u)) { toast("اسم المستخدم يجب أن يكون حروفاً إنجليزية وأرقاماً"); return false; }
   if (S.data.users.some(x => x.username === u)) { toast("اسم المستخدم موجود مسبقاً"); return false; }
-  S.data.users.push({id: uid("u"), name: uName.value.trim(), username: u, pass: uPass.value, role: uRole.value});
+  S.data.users.push({id: uid("u"), name: uName.value.trim(), username: u, pass: uPass.value.trim(), role: uRole.value});
   save().then(() => { toast("تمت إضافة المستخدم"); renderUsers(); });
   return false;
 }
@@ -1086,10 +1135,8 @@ function replyReq(id) {
   const saved = loadSession();
   if (!saved) return;
   try {
-    const snap = await db.ref("mizanity/data").get();
-    if (!snap.exists()) return;
-    const data = norm(snap.val());
-    const found = data.users.find(x => x.id === saved.id && x.username === saved.username);
+    const {data} = await fetchDatabasePayload();
+    const found = data.users.find(x => x.id === saved.id || x.username === saved.username);
     if (found) {
       stayEl.checked = true;
       enter(found, data);
