@@ -65,6 +65,7 @@ jobs:
             RES_DIR="android/app/src/main/res"
             for d in "$RES_DIR"/mipmap-*; do
               if [ -d "$d" ]; then
+                rm -f "$d"/ic_launcher.* "$d"/ic_launcher_round.* "$d"/ic_launcher_foreground.*
                 cp "$ICON_SRC" "$d/ic_launcher.png"
                 cp "$ICON_SRC" "$d/ic_launcher_round.png"
                 cp "$ICON_SRC" "$d/ic_launcher_foreground.png"
