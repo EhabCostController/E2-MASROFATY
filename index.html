@@ -27,9 +27,8 @@ label{font-size:12.5px;color:var(--mut);display:block;margin-bottom:5px;font-wei
 .logo.s{width:38px;height:38px;font-size:16px;border-radius:11px}
 .brand{font-weight:800;font-size:18px;line-height:1.2}.brand small{display:block;color:var(--mut);font-size:12px;font-weight:500;margin-top:2px}
 
-/* توسيط صفحة التسجيل في منتصف الشاشة أفقياً ورأسياً */
-#login-wrap{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px 14px}
-#login{width:100%;max-width:380px;margin:0;padding:30px 26px;background:linear-gradient(170deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:20px;display:grid;gap:14px;justify-items:stretch;box-shadow:0 24px 60px #0008}
+#login-wrap{min-height:100dvh;max-height:100dvh;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:20px 14px}
+#login{width:100%;max-width:380px;margin:auto;padding:30px 26px;background:linear-gradient(170deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:20px;display:grid;gap:14px;justify-items:stretch;box-shadow:0 24px 60px #0008}
 #login .logo{justify-self:center}#login .pri{padding:12px;font-size:15px}
 #lerr{text-align:center;font-size:13px;min-height:18px}
 
@@ -162,12 +161,14 @@ firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const normTxt = s => String(s ?? '').toLowerCase().replace(/[أإآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim();
 const fm = n => Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const cl = n => n>0?'pos':n<0?'neg':'';
 const TYPES = {income:'دخل / استلام',expense:'مصروف / صرف',transfer:'تحويل',variance:'فروق أرصدة'};
 const DEF_WALLETS = ['كاش','انستا باي','فودافون كاش','اتصالات كاش','حساب بنكي'];
 let U=null, P=null, D={}, ym=null, view='home', editId=null, F={w:'',t:'',q:''}, dirList={}, SR={};
 
+function okUser(p,h){return !!(p&&p.hash&&p.hash===h&&p.status!=='disabled')}
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3200)}
 const ref = p => db.ref('users/'+U.uid+(p?'/'+p:''));
 
@@ -318,7 +319,8 @@ function homeHTML(){
    <div><label>المبلغ</label><input type="number" id="fa" min="0" step="0.01" inputmode="decimal" oninput="fhint()" value="${e?e.amt:''}"></div>
    <div style="grid-column:1/-1"><label>البند / السبب</label><input id="fx" value="${esc(e?e.desc:'')}"></div>
    <div id="fav" class="hint"></div><button class="pri" onclick="saveTx()">${e?'حفظ التعديل':'إضافة'}</button>${e?'<button onclick="go(\'home\')">إلغاء</button>':''}</div></div>`:'';
-  const rows=L.filter(t=>(!F.w||t.wid===F.w||t.to===F.w)&&(!F.t||t.type===F.t)&&(!F.q||(t.desc||'').includes(F.q))).reverse();
+  const qn=normTxt(F.q);
+  const rows=L.filter(t=>(!F.w||t.wid===F.w||t.to===F.w)&&(!F.t||t.type===F.t)&&(!qn||normTxt(t.desc).includes(qn))).reverse();
   const nm=id=>esc((D.wallets||{})[id]?.name||'—');
   const filt=`<div class="grid" style="margin-bottom:10px">
    <select onchange="F.w=this.value;render()"><option value="">كل المحافظ</option>${ws.map(w=>`<option value="${w.id}" ${F.w===w.id?'selected':''}>${esc(w.name)}</option>`).join('')}</select>
@@ -539,7 +541,7 @@ async function confirmClose(){
   catch(err){cerr('تعذر تأكيد الإقفال من قاعدة البيانات؛ لم نعتبر العملية ناجحة.');console.error(err)}
 }
 
-/* ---------- Excel export (مُصلّح) ---------- */
+/* ---------- Excel export ---------- */
 function exportXLSX(){
   try{
     if(!window.XLSX){return toast('مكتبة التصدير إلى Excel لم تُحمّل بعد؛ تحقق من الاتصال بالإنترنت');}
@@ -573,7 +575,9 @@ function exportXLSX(){
     const w2=XLSX.utils.aoa_to_sheet(C);
     w1['!cols']=[{wch:12},{wch:10},{wch:16},{wch:28},{wch:12},{wch:30},{wch:16}];
     w2['!cols']=Array.from({length:8},()=>({wch:18}));
-    wb.Workbook={Views:[{RTL:true},{RTL:true}]};
+    w1['!views']=[{RTL:true}];
+    w2['!views']=[{RTL:true}];
+    wb.Workbook={Views:[{RTL:true}]};
     XLSX.utils.book_append_sheet(wb,w1,'Journal');
     XLSX.utils.book_append_sheet(wb,w2,'Reconciliation & Closing');
     XLSX.writeFile(wb,'E2-Finance-'+ym+'.xlsx');
@@ -584,7 +588,7 @@ function exportXLSX(){
   }
 }
 
-/* ---------- Admin: users (إضافة زر حذف مستخدم) ---------- */
+/* ---------- Admin: users ---------- */
 function usersHTML(){
   return `<div class="box"><h3>إضافة مستخدم</h3><div class="grid">
   <div><label>الاسم</label><input id="un"></div><div><label>اسم المستخدم (إنجليزي)</label><input id="ue" autocapitalize="none"></div>
@@ -614,10 +618,10 @@ async function deleteUser(id){
   if(!id||id===U.uid)return toast('لا يمكن حذف حسابك الحالي');
   const targetUser=dirList[id];
   if(!targetUser)return toast('المستخدم غير موجود');
-  if(!confirm(`هل أنت متأكد من حذف المستخدم «${targetUser.name || id}» (${id}) نهائياً؟`))return;
+  if(!confirm(`هل أنت متأكد من حذف المستخدم «${targetUser.name || id}» (${id}) من دليل المستخدمين؟ (ستظل بياناته المالية محفوظة في قاعدة البيانات)`))return;
   try{
     await db.ref('users_directory/'+id).remove();
-    toast('تم حذف المستخدم');
+    toast('تم حذف المستخدم من الدليل');
     loadUsers();
   }catch(err){
     console.error(err);
@@ -642,7 +646,6 @@ async function addUser(){
 }
 
 /* ---------- Periods / reopen / support ---------- */
-const okUser=(p,h)=>p&&p.hash===h&&p.status!=='disabled';
 const canReopen=()=>P&&P.role==='admin';
 const ST={open:'بانتظار الدعم',active:'جلسة دعم نشطة',done:'تم الحل'};
 const dts=t=>new Date(t).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'});
@@ -682,10 +685,10 @@ async function editPeriodBalances(m){
  }
  if(!Object.keys(changes).length)return toast('لم يتم إدخال أي تغيير');
  if(!confirm('سيتم تسجيل فروق التعديل كحركات «فرق أرصدة» وترحيلها للفترات التالية المفتوحة. متابعة؟'))return;
- const up={},now=Date.now(),nextKeys=Object.keys(D.months||{}).filter(k=>k>m).sort();
+ const up={},now=Date.now(),nextKeys=Object.keys(D.months||{}).filter(k=>k>m&&((D.months[k]||{}).status==='open')).sort();
  for(const [id,c] of Object.entries(changes)){
   const key=ref().push().key;up['tx/'+m+'/'+key]={ts:now,type:'variance',wid:id,amt:c.diff,desc:'فرق أرصدة — تعديل رصيد',balanceAdjustment:true,adjustmentFor:m,adjustmentAt:now};
-  for(const k of nextKeys){const op=(D.months[k].opening||{})[id];if(op!==undefined)up['months/'+k+'/opening/'+id]=Math.round((Number(op)+c.diff)*100)/100;}
+  for(const k of nextKeys){const op=Number((D.months[k].opening||{})[id])||0;up['months/'+k+'/opening/'+id]=Math.round((op+c.diff)*100)/100;}
  }
  up['auditLog/'+ref().push().key]={...auditActor(),action:'تعديل أرصدة فترة مغلقة',period:m,reason:why,changes};
  try{await ref().update(up);toast('تم تسجيل «فرق أرصدة» وترحيل الأثر للفترات التالية');render()}catch(e){toast('تعذر حفظ تعديل الأرصدة؛ لم يتم تأكيد العملية');console.error(e)}
