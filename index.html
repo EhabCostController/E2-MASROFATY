@@ -107,6 +107,8 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}canvas,svg{max-width:1
 }
 @media(max-width:360px){nav button{font-size:10px;padding:7px 2px}nav svg{width:17px;height:17px}main{padding-left:8px;padding-right:8px}button{padding:8px 11px}}
 @media(max-height:480px) and (orientation:landscape){nav{padding-top:2px}.cv,.chb.w2 .cv{height:190px}}
+.remember-row{display:flex;align-items:center;gap:9px;margin:0;color:var(--mut);font-size:13px;cursor:pointer;user-select:none}
+.remember-row input{width:17px;height:17px;min-width:17px;margin:0;accent-color:var(--gold);cursor:pointer}
 </style>
 </head>
 <body>
@@ -116,6 +118,7 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}canvas,svg{max-width:1
   <div id="lnw" style="display:none"><label>الاسم</label><input id="ln"></div>
   <div><label>اسم المستخدم (حروف إنجليزية وأرقام)</label><input id="lm" required autocomplete="username" autocapitalize="none"></div>
   <div><label>كلمة المرور</label><input id="lp" type="password" required autocomplete="current-password"></div>
+  <label class="remember-row"><input id="rememberMe" type="checkbox"> <span>البقاء مسجلاً على هذا الجهاز</span></label>
   <button class="pri" id="lb">دخول</button>
   <div id="lerr" class="neg"></div>
 </form>
@@ -205,7 +208,8 @@ async function doLogin(e){
     const p=(await db.ref('users_directory/'+k).once('value')).val();
     if(!p||await sha(p.salt+pw)!==p.hash){$('lerr').textContent='اسم المستخدم أو كلمة المرور غير صحيحة';return false}
     if(p.status==='disabled'){$('lerr').textContent='هذا الحساب معطّل';return false}
-    localStorage.setItem('e2s',JSON.stringify({k,h:p.hash}));
+    if($('rememberMe').checked)localStorage.setItem('e2s',JSON.stringify({k,h:p.hash}));
+    else localStorage.removeItem('e2s');
     start(k,p);
   }catch(x){$('lerr').textContent='خطأ في الاتصال أو في القواعد'}
   return false;
