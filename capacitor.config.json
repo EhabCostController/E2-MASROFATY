@@ -1,9 +1,10 @@
 {
   "appId": "com.e2.mizanity",
-  "appName": "ميزانيتي",
+  "appName": "Mizanity By E2",
   "webDir": "www",
-  "bundledWebRuntime": false,
   "server": {
-    "androidScheme": "https"
+    "url": "https://ehabcostcontroller.github.io/E2-MASROFATY/",
+    "androidScheme": "https",
+    "cleartext": false
   }
 }
