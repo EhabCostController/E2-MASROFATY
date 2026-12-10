@@ -67,7 +67,7 @@ label{font-size:12.5px;color:var(--mut);display:block;margin-bottom:5px;font-wei
   flex:1;
 }
 #login .pri{padding:12px;font-size:15px;width:100%}
-#lerr{text-align:center;font-size:13px;min-height:18px}
+#lerr{text-align:center;font-size:13px;min-height:18px;line-height:1.5}
 
 #app{display:none;min-height:100dvh}
 nav{position:fixed;top:0;right:0;bottom:0;width:236px;background:#0b1322f2;backdrop-filter:blur(10px);border-left:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:6px;z-index:20}
@@ -117,10 +117,6 @@ canvas,svg{max-width:100%}
 .chb h4 small{color:var(--mut);font-weight:600;font-size:11.5px}
 .cv{position:relative;height:235px;width:100%}.chb.w2 .cv{height:265px}
 .empty{color:var(--mut);display:grid;place-items:center;height:100%;font-size:13.5px;text-align:center;padding:12px}
-.hint{grid-column:1/-1;font-size:13.5px;color:var(--mut);margin-top:-2px;font-weight:600}.hint.bad{color:var(--red);font-weight:800}
-.step-box{margin:14px 0 0;border-color:var(--line)}
-.step-box.early{border-color:#ff6b7a66;background:linear-gradient(170deg,#1d1424,#11182b)}
-.step-num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#f0b94a22;color:var(--gold);font-size:13px;font-weight:800;margin-left:8px}
 
 @media(max-width:760px){
  nav{top:auto;width:auto;left:0;flex-direction:row;border-left:0;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:2px}
@@ -185,7 +181,7 @@ canvas,svg{max-width:100%}
     </div>
     <button data-v="home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>الحركات</span></button>
     <button data-v="periods" onclick="go('periods')"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>الفترات</span></button>
-    <button data-v="wallets" onclick="go('wallets')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>الإعدادات</span></button>
+    <button data-v="wallets" onclick="go('wallets')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>الإعدادات</span></button>
     <button data-v="users" id="nu" onclick="go('users')" style="display:none"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M17 4.5a3.5 3.5 0 0 1 0 7M22 20c0-2.8-1.8-4.8-4.5-5.6"/></svg><span>المستخدمون</span></button>
     <button data-v="support" id="ns" onclick="go('support')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg><span id="nst">طلب دعم</span></button>
     <div class="sp"></div>
@@ -316,18 +312,63 @@ function toArr(val) {
   return [];
 }
 
+function extractUserRecord(rawU, fallbackKey, index) {
+  if (typeof rawU === "string" || typeof rawU === "number") {
+    const s = String(rawU).trim().toLowerCase();
+    return {
+      id: String(fallbackKey || ("u_" + index)),
+      username: s,
+      aliases: [s],
+      name: String(fallbackKey || s || "مستخدم"),
+      pass: "",
+      role: s === "admin" ? "admin" : "user"
+    };
+  }
+  const u = rawU && typeof rawU === "object" ? {...rawU} : {};
+  const candidates = [
+    u.username, u.user, u.login, u.account, u.handle,
+    u.email, u.mail, u.mobile, u.phone, u.id, fallbackKey
+  ]
+    .map(v => String(v ?? "").trim().toLowerCase())
+    .filter(Boolean);
+
+  const primary = candidates[0] || ("user_" + index);
+  const rawPass = u.pass ?? u.password ?? u.pwd ?? u.pin ?? "";
+  const rawRole = String(u.role ?? u.type ?? "").trim().toLowerCase();
+  const isAdmin = rawRole === "admin" || rawRole === "manager" || rawRole === "owner" || u.isAdmin === true || primary === "admin";
+
+  return {
+    ...u,
+    id: String(u.id || fallbackKey || primary || ("u_" + index)).trim(),
+    username: primary,
+    aliases: Array.from(new Set(candidates)),
+    name: String(u.name || u.fullName || u.displayName || primary || "مستخدم").trim(),
+    pass: String(rawPass).trim(),
+    role: isAdmin ? "admin" : "user"
+  };
+}
+
+function normUsersList(rawUsersObj) {
+  if (!rawUsersObj) return [];
+  if (Array.isArray(rawUsersObj)) {
+    return rawUsersObj
+      .map((item, idx) => item ? extractUserRecord(item, item.id || item.username || String(idx), idx) : null)
+      .filter(Boolean);
+  }
+  if (typeof rawUsersObj === "object") {
+    return Object.entries(rawUsersObj)
+      .map(([k, item], idx) => item ? extractUserRecord(item, k, idx) : null)
+      .filter(Boolean);
+  }
+  return [];
+}
+
 function norm(d) {
   d = d && typeof d === "object" ? d : {};
   const def = seed();
-  const rawUsers = toArr(d.users);
-  d.users = rawUsers.length ? rawUsers.map((u, i) => ({...u})) : def.users;
-  d.users.forEach((u, i) => {
-    u.id = String(u.id || u.username || ("u_" + i)).trim();
-    u.username = String(u.username || u.mobile || u.id || "").trim().toLowerCase();
-    u.name = String(u.name || u.username || "مستخدم").trim();
-    u.pass = String(u.pass ?? "").trim();
-    u.role = u.role === "admin" ? "admin" : "user";
-  });
+  const parsedUsers = normUsersList(d.users);
+  d.users = parsedUsers.length ? parsedUsers : def.users;
+
   const rawWallets = toArr(d.wallets);
   d.wallets = rawWallets.length ? rawWallets.map((w, i) => ({...w})) : def.wallets;
   d.wallets.forEach((w, i) => {
@@ -335,6 +376,7 @@ function norm(d) {
     w.name = String(w.name || "وسيلة").trim();
     w.opening = round2(w.opening);
   });
+
   const rawPeriods = toArr(d.periods);
   d.periods = rawPeriods.length ? rawPeriods.map((p, i) => ({...p})) : def.periods;
   d.periods.forEach((p, i) => {
@@ -345,36 +387,49 @@ function norm(d) {
     p.closed = !!p.closed;
     p.closing = p.closing || null;
   });
+
   d.txs = toArr(d.txs).map((t, i) => ({...t, id: String(t.id || ("t_" + i))}));
   d.notes = String(d.notes || "");
   return d;
 }
 
+function matchesUsername(userObj, inputU) {
+  const q = String(inputU || "").trim().toLowerCase();
+  if (!q) return false;
+  if (Array.isArray(userObj.aliases) && userObj.aliases.includes(q)) return true;
+  return String(userObj.username || "").trim().toLowerCase() === q || String(userObj.id || "").trim().toLowerCase() === q;
+}
+
 async function fetchDatabasePayload() {
-  const snap = await db.ref("mizanity/data").get();
-  if (snap.exists()) {
-    const val = snap.val();
-    const parsed = norm(val);
-    const hasUsers = Array.isArray(val?.users) ? val.users.length > 0 : !!(val?.users && Object.keys(val.users).length);
-    if (hasUsers) {
-      activeDataPath = "mizanity/data";
-      return {data: parsed, exists: true};
+  const candidates = [
+    {path: "mizanity/data", getObj: v => v},
+    {path: "mizanity", getObj: v => v?.data || v},
+    {path: "/", getObj: v => v?.mizanity?.data || v?.data || v},
+    {path: "users", getObj: v => ({users: v})}
+  ];
+
+  let fallbackData = seed();
+  let anyExists = false;
+
+  for (const c of candidates) {
+    const snap = await db.ref(c.path).get();
+    if (!snap.exists()) continue;
+    anyExists = true;
+    const raw = snap.val();
+    const obj = c.getObj(raw);
+    const usersFound = normUsersList(obj?.users);
+    if (usersFound.length) {
+      activeDataPath = c.path === "users" ? "mizanity/data" : c.path;
+      const merged = norm({...obj, users: usersFound});
+      console.log("[Mizanity] Loaded users from:", c.path, "count:", merged.users.length, merged.users.map(x => ({u: x.username, aliases: x.aliases, hasPass: !!x.pass})));
+      return {data: merged, exists: true, sourcePath: c.path};
+    }
+    if (obj && typeof obj === "object" && (obj.wallets || obj.periods || obj.txs)) {
+      fallbackData = norm(obj);
     }
   }
 
-  const rootSnap = await db.ref("/").get();
-  if (rootSnap.exists()) {
-    const rv = rootSnap.val();
-    const candidate = rv?.mizanity?.data || rv?.data || rv;
-    const hasRootUsers = Array.isArray(candidate?.users) ? candidate.users.length > 0 : !!(candidate?.users && Object.keys(candidate.users).length);
-    if (hasRootUsers) {
-      activeDataPath = rv?.mizanity?.data ? "mizanity/data" : (rv?.data ? "data" : "/");
-      return {data: norm(candidate), exists: true};
-    }
-  }
-
-  activeDataPath = "mizanity/data";
-  return {data: seed(), exists: snap.exists()};
+  return {data: fallbackData, exists: anyExists, sourcePath: "none"};
 }
 
 const save = () => db.ref(activeDataPath === "/" ? "mizanity/data" : activeDataPath).set(norm(S.data));
@@ -383,32 +438,39 @@ const saveReq = () => db.ref("mizanity/requests").set(reqs);
 async function doLogin(e) {
   e.preventDefault();
   const u = lm.value.trim().toLowerCase(), p = lp.value.trim(), n = ln.value.trim(), b = lb;
-  if (!/^[a-z0-9._-]{2,30}$/.test(u)) {
-    lerr.textContent = "اسم المستخدم يجب أن يكون حروفاً إنجليزية وأرقاماً (بدون مسافات أو رموز عربية)";
+  if (!u) {
+    lerr.textContent = "أدخل اسم المستخدم";
     return false;
   }
   b.disabled = true; lerr.textContent = "";
   try {
-    let {data, exists} = await fetchDatabasePayload();
+    let {data, exists, sourcePath} = await fetchDatabasePayload();
     if (!exists) {
       await db.ref("mizanity/data").set(data);
       activeDataPath = "mizanity/data";
     }
     const isReg = lnw.style.display !== "none";
     if (isReg) {
-      if (data.users.some(x => x.username === u)) {
+      if (data.users.some(x => matchesUsername(x, u))) {
         lerr.textContent = "اسم المستخدم مسجل بالفعل"; b.disabled = false; return false;
       }
-      const nu = {id: uid("u"), name: n || u, username: u, pass: p, role: "user"};
+      const nu = {id: uid("u"), name: n || u, username: u, aliases: [u], pass: p, role: "user"};
       data.users.push(nu);
       await db.ref(activeDataPath === "/" ? "mizanity/data" : activeDataPath).set(data);
       enter(nu, data);
     } else {
-      const found = data.users.find(x => x.username === u && String(x.pass ?? "").trim() === p);
-      if (!found) {
-        lerr.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة"; b.disabled = false; return false;
+      const userMatch = data.users.find(x => matchesUsername(x, u));
+      if (!userMatch) {
+        lerr.innerHTML = `اسم المستخدم غير موجود في البيانات (المسار: <b>${esc(sourcePath)}</b>، عدد المستخدمين: <b>${data.users.length}</b>)`;
+        b.disabled = false;
+        return false;
       }
-      enter(found, data);
+      if (String(userMatch.pass ?? "").trim() !== p) {
+        lerr.innerHTML = `كلمة المرور غير صحيحة للمستخدم <b>${esc(userMatch.username)}</b>`;
+        b.disabled = false;
+        return false;
+      }
+      enter(userMatch, data);
     }
   } catch (err) {
     lerr.textContent = "تعذر الاتصال بقاعدة البيانات: " + (err.message || err);
@@ -442,7 +504,7 @@ function bindRealtime() {
     const candidate = activeDataPath === "/" ? (raw?.mizanity?.data || raw?.data || raw) : raw;
     if (!candidate || typeof candidate !== "object") return;
     S.data = norm(candidate);
-    const me = S.data.users.find(x => x.id === S.user.id || x.username === S.user.username);
+    const me = S.data.users.find(x => x.id === S.user.id || matchesUsername(x, S.user.username));
     if (!me) { logout(); return; }
     S.user = me;
     saveSession(me);
@@ -1083,8 +1145,8 @@ function addUser(e) {
   e.preventDefault();
   const u = uUser.value.trim().toLowerCase();
   if (!/^[a-z0-9._-]{2,30}$/.test(u)) { toast("اسم المستخدم يجب أن يكون حروفاً إنجليزية وأرقاماً"); return false; }
-  if (S.data.users.some(x => x.username === u)) { toast("اسم المستخدم موجود مسبقاً"); return false; }
-  S.data.users.push({id: uid("u"), name: uName.value.trim(), username: u, pass: uPass.value.trim(), role: uRole.value});
+  if (S.data.users.some(x => matchesUsername(x, u))) { toast("اسم المستخدم موجود مسبقاً"); return false; }
+  S.data.users.push({id: uid("u"), name: uName.value.trim(), username: u, aliases: [u], pass: uPass.value.trim(), role: uRole.value});
   save().then(() => { toast("تمت إضافة المستخدم"); renderUsers(); });
   return false;
 }
@@ -1136,7 +1198,7 @@ function replyReq(id) {
   if (!saved) return;
   try {
     const {data} = await fetchDatabasePayload();
-    const found = data.users.find(x => x.id === saved.id || x.username === saved.username);
+    const found = data.users.find(x => x.id === saved.id || matchesUsername(x, saved.username));
     if (found) {
       stayEl.checked = true;
       enter(found, data);
