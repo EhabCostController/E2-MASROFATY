@@ -254,7 +254,7 @@ stayEl.addEventListener("change", () => {
 });
 
 let S = {user: null, data: null, pid: null, view: "home", chartSort: "desc"};
-let refData = null, refReq = null, reqs = [], charts = [], lastHomeKey = "", activeDataPath = "mizanity/data";
+let refData = null, refReq = null, reqs = [], charts = [], lastHomeKey = "";
 
 const toast = (m, t = 2500) => {
   const e = document.getElementById("toast");
@@ -270,7 +270,29 @@ const round2 = v => Math.round((num(v) + Number.EPSILON) * 100) / 100;
 const fmt = n => new Intl.NumberFormat("en-US", {maximumFractionDigits: 2}).format(round2(n));
 const isMob = () => matchMedia("(max-width:640px)").matches;
 const rClass = () => isMob() ? "rs" : "";
-const dShort = d => !d ? "" : (d.slice(8, 10) + "/" + d.slice(5, 7));
+
+async function sha256Hex(text) {
+  const buf = new TextEncoder().encode(String(text));
+  const hashBuf = await crypto.subtle.digest("SHA-256", buf);
+  return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function verifyPassword(userObj, plainPass) {
+  const p = String(plainPass ?? "").trim();
+  if (userObj.hash) {
+    const targetHash = String(userObj.hash).trim().toLowerCase();
+    const salt = String(userObj.salt ?? "").trim();
+    const candidates = salt
+      ? [salt + p, p + salt, salt + ":" + p, p + ":" + salt, p]
+      : [p];
+    for (const c of candidates) {
+      const h = await sha256Hex(c);
+      if (h === targetHash) return true;
+    }
+    return false;
+  }
+  return String(userObj.pass ?? "").trim() === p;
+}
 
 function saveSession(u) {
   try {
@@ -313,38 +335,18 @@ function toArr(val) {
 }
 
 function extractUserRecord(rawU, fallbackKey, index) {
-  if (typeof rawU === "string" || typeof rawU === "number") {
-    const s = String(rawU).trim().toLowerCase();
-    return {
-      id: String(fallbackKey || ("u_" + index)),
-      username: s,
-      aliases: [s],
-      name: String(fallbackKey || s || "مستخدم"),
-      pass: "",
-      role: s === "admin" ? "admin" : "user"
-    };
-  }
   const u = rawU && typeof rawU === "object" ? {...rawU} : {};
-  const candidates = [
-    u.username, u.user, u.login, u.account, u.handle,
-    u.email, u.mail, u.mobile, u.phone, u.id, fallbackKey
-  ]
-    .map(v => String(v ?? "").trim().toLowerCase())
-    .filter(Boolean);
-
-  const primary = candidates[0] || ("user_" + index);
-  const rawPass = u.pass ?? u.password ?? u.pwd ?? u.pin ?? "";
-  const rawRole = String(u.role ?? u.type ?? "").trim().toLowerCase();
-  const isAdmin = rawRole === "admin" || rawRole === "manager" || rawRole === "owner" || u.isAdmin === true || primary === "admin";
-
+  const uname = String(u.username || u.user || fallbackKey || u.id || ("user_" + index)).trim().toLowerCase();
+  const roleRaw = String(u.role || "").trim().toLowerCase();
   return {
-    ...u,
-    id: String(u.id || fallbackKey || primary || ("u_" + index)).trim(),
-    username: primary,
-    aliases: Array.from(new Set(candidates)),
-    name: String(u.name || u.fullName || u.displayName || primary || "مستخدم").trim(),
-    pass: String(rawPass).trim(),
-    role: isAdmin ? "admin" : "user"
+    id: String(u.id || fallbackKey || uname).trim(),
+    username: uname,
+    name: String(u.name || uname || "مستخدم").trim(),
+    pass: u.pass !== undefined ? String(u.pass).trim() : "",
+    hash: u.hash ? String(u.hash).trim().toLowerCase() : "",
+    salt: u.salt ? String(u.salt).trim() : "",
+    status: String(u.status || "active").trim().toLowerCase(),
+    role: roleRaw === "admin" ? "admin" : "user"
   };
 }
 
@@ -393,46 +395,102 @@ function norm(d) {
   return d;
 }
 
-function matchesUsername(userObj, inputU) {
-  const q = String(inputU || "").trim().toLowerCase();
-  if (!q) return false;
-  if (Array.isArray(userObj.aliases) && userObj.aliases.includes(q)) return true;
-  return String(userObj.username || "").trim().toLowerCase() === q || String(userObj.id || "").trim().toLowerCase() === q;
-}
+function buildDataFromLegacyUser(userKey, legacyUserObj, dirList) {
+  const base = seed();
+  base.users = dirList.length ? dirList : base.users;
+  if (!legacyUserObj || typeof legacyUserObj !== "object") return base;
 
-async function fetchDatabasePayload() {
-  const candidates = [
-    {path: "mizanity/data", getObj: v => v},
-    {path: "mizanity", getObj: v => v?.data || v},
-    {path: "/", getObj: v => v?.mizanity?.data || v?.data || v},
-    {path: "users", getObj: v => ({users: v})}
-  ];
+  const wMap = legacyUserObj.wallets && typeof legacyUserObj.wallets === "object" ? legacyUserObj.wallets : {};
+  const mMap = legacyUserObj.months && typeof legacyUserObj.months === "object" ? legacyUserObj.months : {};
+  const txMap = legacyUserObj.tx && typeof legacyUserObj.tx === "object" ? legacyUserObj.tx : {};
 
-  let fallbackData = seed();
-  let anyExists = false;
+  const monthKeys = Array.from(new Set([...Object.keys(mMap), ...Object.keys(txMap)])).sort();
+  const firstMonthOpen = monthKeys.length && mMap[monthKeys[0]]?.opening ? mMap[monthKeys[0]].opening : {};
 
-  for (const c of candidates) {
-    const snap = await db.ref(c.path).get();
-    if (!snap.exists()) continue;
-    anyExists = true;
-    const raw = snap.val();
-    const obj = c.getObj(raw);
-    const usersFound = normUsersList(obj?.users);
-    if (usersFound.length) {
-      activeDataPath = c.path === "users" ? "mizanity/data" : c.path;
-      const merged = norm({...obj, users: usersFound});
-      console.log("[Mizanity] Loaded users from:", c.path, "count:", merged.users.length, merged.users.map(x => ({u: x.username, aliases: x.aliases, hasPass: !!x.pass})));
-      return {data: merged, exists: true, sourcePath: c.path};
-    }
-    if (obj && typeof obj === "object" && (obj.wallets || obj.periods || obj.txs)) {
-      fallbackData = norm(obj);
-    }
+  const wallets = Object.entries(wMap).map(([wid, wv]) => ({
+    id: wid,
+    name: String(wv?.name || wid),
+    opening: round2(firstMonthOpen[wid] ?? 0)
+  }));
+  if (wallets.length) base.wallets = wallets;
+
+  if (monthKeys.length) {
+    base.periods = monthKeys.map((mk, idx) => ({
+      id: "m_" + mk,
+      name: "شهر " + mk,
+      start: mk + "-01",
+      end: "",
+      closed: mMap[mk]?.status === "closed" || !!mMap[mk]?.closedAt,
+      closing: null
+    }));
   }
 
-  return {data: fallbackData, exists: anyExists, sourcePath: "none"};
+  const txs = [];
+  Object.entries(txMap).forEach(([mk, dayOrTxObj]) => {
+    if (!dayOrTxObj || typeof dayOrTxObj !== "object") return;
+    Object.entries(dayOrTxObj).forEach(([tid, tv]) => {
+      if (!tv || typeof tv !== "object") return;
+      const dt = tv.date || (tv.ts ? new Date(Number(tv.ts)).toISOString().slice(0, 10) : (mk + "-01"));
+      txs.push({
+        id: tid,
+        periodId: "m_" + mk,
+        type: tv.type || "expense",
+        walletId: tv.wid || "",
+        fromId: tv.fromId || "",
+        toId: tv.toId || "",
+        amount: round2(tv.amt ?? tv.amount ?? 0),
+        date: dt,
+        desc: String(tv.desc || ""),
+        by: tv.by || userKey
+      });
+    });
+  });
+  base.txs = txs;
+  return base;
 }
 
-const save = () => db.ref(activeDataPath === "/" ? "mizanity/data" : activeDataPath).set(norm(S.data));
+async function loadUsersAndData(loginUsername = "") {
+  const [dirSnap, dataSnap, legacyUsersSnap] = await Promise.all([
+    db.ref("users_directory").get(),
+    db.ref("mizanity/data").get(),
+    db.ref("users").get()
+  ]);
+
+  const dirList = dirSnap.exists() ? normUsersList(dirSnap.val()) : [];
+  const dataVal = dataSnap.exists() ? dataSnap.val() : null;
+  const legacyUsersVal = legacyUsersSnap.exists() ? legacyUsersSnap.val() : null;
+
+  const combinedUsers = [];
+  const seen = new Set();
+  const pushUnique = u => {
+    if (!u || !u.username || seen.has(u.username)) return;
+    seen.add(u.username);
+    combinedUsers.push(u);
+  };
+
+  dirList.forEach(pushUnique);
+  if (dataVal?.users) normUsersList(dataVal.users).forEach(pushUnique);
+
+  const uKey = String(loginUsername || "").trim().toLowerCase();
+  let chosenData;
+  if (uKey && legacyUsersVal && legacyUsersVal[uKey]) {
+    chosenData = buildDataFromLegacyUser(uKey, legacyUsersVal[uKey], combinedUsers);
+  } else if (dataVal && typeof dataVal === "object") {
+    chosenData = norm({...dataVal, users: combinedUsers.length ? combinedUsers : dataVal.users});
+  } else {
+    chosenData = seed();
+    if (combinedUsers.length) chosenData.users = combinedUsers;
+  }
+
+  return {
+    users: chosenData.users,
+    data: chosenData,
+    legacyUsersVal,
+    hasDataSnap: dataSnap.exists()
+  };
+}
+
+const save = () => db.ref("mizanity/data").set(norm(S.data));
 const saveReq = () => db.ref("mizanity/requests").set(reqs);
 
 async function doLogin(e) {
@@ -444,34 +502,44 @@ async function doLogin(e) {
   }
   b.disabled = true; lerr.textContent = "";
   try {
-    let {data, exists, sourcePath} = await fetchDatabasePayload();
-    if (!exists) {
-      await db.ref("mizanity/data").set(data);
-      activeDataPath = "mizanity/data";
+    const {users, data, hasDataSnap} = await loadUsersAndData(u);
+    if (!hasDataSnap && !users.length) {
+      const init = seed();
+      await db.ref("mizanity/data").set(init);
     }
+
     const isReg = lnw.style.display !== "none";
     if (isReg) {
-      if (data.users.some(x => matchesUsername(x, u))) {
+      if (users.some(x => x.username === u)) {
         lerr.textContent = "اسم المستخدم مسجل بالفعل"; b.disabled = false; return false;
       }
-      const nu = {id: uid("u"), name: n || u, username: u, aliases: [u], pass: p, role: "user"};
+      const nu = {id: u, name: n || u, username: u, pass: p, role: "user", status: "active"};
       data.users.push(nu);
-      await db.ref(activeDataPath === "/" ? "mizanity/data" : activeDataPath).set(data);
+      S.data = data;
+      await save();
       enter(nu, data);
-    } else {
-      const userMatch = data.users.find(x => matchesUsername(x, u));
-      if (!userMatch) {
-        lerr.innerHTML = `اسم المستخدم غير موجود في البيانات (المسار: <b>${esc(sourcePath)}</b>، عدد المستخدمين: <b>${data.users.length}</b>)`;
-        b.disabled = false;
-        return false;
-      }
-      if (String(userMatch.pass ?? "").trim() !== p) {
-        lerr.innerHTML = `كلمة المرور غير صحيحة للمستخدم <b>${esc(userMatch.username)}</b>`;
-        b.disabled = false;
-        return false;
-      }
-      enter(userMatch, data);
+      b.disabled = false;
+      return false;
     }
+
+    const userMatch = users.find(x => x.username === u);
+    if (!userMatch) {
+      lerr.textContent = "اسم المستخدم غير موجود في قاعدة البيانات";
+      b.disabled = false;
+      return false;
+    }
+    if (userMatch.status === "disabled") {
+      lerr.textContent = "هذا الحساب موقوف (disabled)";
+      b.disabled = false;
+      return false;
+    }
+    const ok = await verifyPassword(userMatch, p);
+    if (!ok) {
+      lerr.textContent = "كلمة المرور غير صحيحة";
+      b.disabled = false;
+      return false;
+    }
+    enter(userMatch, data);
   } catch (err) {
     lerr.textContent = "تعذر الاتصال بقاعدة البيانات: " + (err.message || err);
   }
@@ -497,17 +565,19 @@ function enter(user, data) {
 function bindRealtime() {
   if (refData) refData.off();
   if (refReq) refReq.off();
-  refData = db.ref(activeDataPath);
+  refData = db.ref("mizanity/data");
   refData.on("value", snap => {
     if (!snap.exists() || !S.user) return;
-    const raw = snap.val();
-    const candidate = activeDataPath === "/" ? (raw?.mizanity?.data || raw?.data || raw) : raw;
-    if (!candidate || typeof candidate !== "object") return;
-    S.data = norm(candidate);
-    const me = S.data.users.find(x => x.id === S.user.id || matchesUsername(x, S.user.username));
-    if (!me) { logout(); return; }
-    S.user = me;
-    saveSession(me);
+    const incoming = norm(snap.val());
+    const mergedUsers = incoming.users.length ? incoming.users : S.data.users;
+    S.data = {...incoming, users: mergedUsers};
+    const me = mergedUsers.find(x => x.id === S.user.id || x.username === S.user.username);
+    if (me) {
+      S.user = me;
+      saveSession(me);
+      nu.style.display = me.role === "admin" ? "" : "none";
+      nst.textContent = me.role === "admin" ? "طلبات الدعم" : "طلب دعم";
+    }
     if (!S.data.periods.some(p => p.id === S.pid)) {
       const openP = S.data.periods.find(p => !p.closed);
       S.pid = (openP || S.data.periods[S.data.periods.length - 1]).id;
@@ -1145,8 +1215,8 @@ function addUser(e) {
   e.preventDefault();
   const u = uUser.value.trim().toLowerCase();
   if (!/^[a-z0-9._-]{2,30}$/.test(u)) { toast("اسم المستخدم يجب أن يكون حروفاً إنجليزية وأرقاماً"); return false; }
-  if (S.data.users.some(x => matchesUsername(x, u))) { toast("اسم المستخدم موجود مسبقاً"); return false; }
-  S.data.users.push({id: uid("u"), name: uName.value.trim(), username: u, aliases: [u], pass: uPass.value.trim(), role: uRole.value});
+  if (S.data.users.some(x => x.username === u)) { toast("اسم المستخدم موجود مسبقاً"); return false; }
+  S.data.users.push({id: u, name: uName.value.trim(), username: u, pass: uPass.value.trim(), role: uRole.value, status: "active"});
   save().then(() => { toast("تمت إضافة المستخدم"); renderUsers(); });
   return false;
 }
@@ -1197,9 +1267,9 @@ function replyReq(id) {
   const saved = loadSession();
   if (!saved) return;
   try {
-    const {data} = await fetchDatabasePayload();
-    const found = data.users.find(x => x.id === saved.id || matchesUsername(x, saved.username));
-    if (found) {
+    const {users, data} = await loadUsersAndData(saved.username);
+    const found = users.find(x => x.id === saved.id || x.username === saved.username);
+    if (found && found.status !== "disabled") {
       stayEl.checked = true;
       enter(found, data);
     }
