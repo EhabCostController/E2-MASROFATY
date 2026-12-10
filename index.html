@@ -26,9 +26,13 @@ label{font-size:12.5px;color:var(--mut);display:block;margin-bottom:5px;font-wei
 .logo img{width:100%;height:100%;object-fit:cover;display:block}
 .logo.s{width:38px;height:38px;font-size:16px;border-radius:11px}
 .brand{font-weight:800;font-size:18px;line-height:1.2}.brand small{display:block;color:var(--mut);font-size:12px;font-weight:500;margin-top:2px}
-#login{max-width:380px;margin:11vh auto 0;padding:30px 26px;background:linear-gradient(170deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:20px;display:grid;gap:14px;justify-items:stretch;box-shadow:0 24px 60px #0008}
+
+/* توسيط صفحة التسجيل في منتصف الشاشة أفقياً ورأسياً */
+#login-wrap{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px 14px}
+#login{width:100%;max-width:380px;margin:0;padding:30px 26px;background:linear-gradient(170deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:20px;display:grid;gap:14px;justify-items:stretch;box-shadow:0 24px 60px #0008}
 #login .logo{justify-self:center}#login .pri{padding:12px;font-size:15px}
-#lerr{text-align:center;font-size:13px;min-height:1px}
+#lerr{text-align:center;font-size:13px;min-height:18px}
+
 #app{display:none;min-height:100vh}
 nav{position:fixed;top:0;right:0;bottom:0;width:232px;background:#0c1424ee;backdrop-filter:blur(8px);border-left:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:6px;z-index:5}
 .bw{display:flex;gap:11px;align-items:center;padding:4px 6px 20px;margin-bottom:8px;border-bottom:1px solid var(--line)}
@@ -96,7 +100,8 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}canvas,svg{max-width:1
  input,select{font-size:16px}
  .top{padding:10px}.top>*{flex:1 1 auto}h3{font-size:15.5px}
  .c b{font-size:clamp(16px,5vw,20px)}.hero b{font-size:clamp(22px,7vw,28px)}.cv,.chb.w2 .cv{height:210px}
- #login{margin:6vh 12px 0;padding:24px 18px;max-width:none}
+ #login-wrap{padding:16px 12px}
+ #login{padding:24px 18px;max-width:100%}
  #modal{padding:8px}#modal>div{margin:2vh auto;padding:16px;border-radius:14px}
  table.rs{min-width:0!important}.rs tr:first-child{display:none}
  .rs tr{display:block;margin:10px;padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
@@ -113,15 +118,17 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}canvas,svg{max-width:1
 </head>
 <body>
 
-<form id="login" onsubmit="return doLogin(event)">
-  <div class="logo"><img src="./icon.png" alt="ميزانيتي" onerror="this.remove();this.parentElement.textContent='ميزانيتي'"></div><div class="brand" style="text-align:center">ميزانيتي<small>نظام ذكي لإدارة الإيرادات والمصاريف</small></div>
-  <div id="lnw" style="display:none"><label>الاسم</label><input id="ln"></div>
-  <div><label>اسم المستخدم (حروف إنجليزية وأرقام)</label><input id="lm" required autocomplete="username" autocapitalize="none"></div>
-  <div><label>كلمة المرور</label><input id="lp" type="password" required autocomplete="current-password"></div>
-  <label class="remember-row"><input id="rememberMe" type="checkbox"> <span>البقاء مسجلاً على هذا الجهاز</span></label>
-  <button class="pri" id="lb">دخول</button>
-  <div id="lerr" class="neg"></div>
-</form>
+<div id="login-wrap">
+  <form id="login" onsubmit="return doLogin(event)">
+    <div class="logo"><img src="./icon.png" alt="ميزانيتي" onerror="this.remove();this.parentElement.textContent='ميزانيتي'"></div><div class="brand" style="text-align:center">ميزانيتي<small>نظام ذكي لإدارة الإيرادات والمصاريف</small></div>
+    <div id="lnw" style="display:none"><label>الاسم</label><input id="ln"></div>
+    <div><label>اسم المستخدم (حروف إنجليزية وأرقام)</label><input id="lm" required autocomplete="username" autocapitalize="none"></div>
+    <div><label>كلمة المرور</label><input id="lp" type="password" required autocomplete="current-password"></div>
+    <label class="remember-row"><input id="rememberMe" type="checkbox"> <span>البقاء مسجلاً على هذا الجهاز</span></label>
+    <button class="pri" id="lb">دخول</button>
+    <div id="lerr" class="neg"></div>
+  </form>
+</div>
 
 <div id="app">
   <nav>
@@ -131,7 +138,6 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}canvas,svg{max-width:1
     <button data-v="recycle" id="nr" onclick="go('recycle')" style="display:none"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg><span>سلة المحذوفات</span></button>
     <button data-v="wallets" onclick="go('wallets')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>الإعدادات</span></button>
     <button data-v="users" id="nu" onclick="go('users')" style="display:none"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M17 4.5a3.5 3.5 0 0 1 0 7M22 20c0-2.8-1.8-4.8-4.5-5.6"/></svg><span>المستخدمون</span></button>
-    <button data-v="periods" onclick="go('periods')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>الفترات</span></button>
     <button data-v="support" id="ns" onclick="go('support')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg><span id="nst">طلب دعم</span></button>
     <div class="sp"></div>
     <button onclick="logout()"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>خروج</span></button>
@@ -147,22 +153,10 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}canvas,svg{max-width:1
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 /* E2 Finance unified build: original Firebase schema retained; guarded accounting operations. */
-/* ============================================================
-   ① إعدادات Firebase — الصق بيانات مشروعك هنا
-   تم ضبط رابط قاعدة البيانات. لا حاجة لمفاتيح أخرى بدون Authentication
-   ============================================================ */
 const firebaseConfig = {
   databaseURL: "https://e2-finance-default-rtdb.firebaseio.com",
   projectId: "e2-finance"
 };
-/* ============================================================
-   ② قواعد Realtime Database (Rules)
-   النظام لا يستخدم Firebase Authentication، فالقواعد لا تستطيع تمييز المستخدمين.
-   لذلك تُضبط القواعد مفتوحة، والعزل بين المستخدمين يتم داخل التطبيق فقط:
-{ "rules": { ".read": true, ".write": true } }
-   تنبيه: أي شخص يعرف databaseURL يقدر يقرأ البيانات. لا تنشر الرابط،
-   ولا تحفظ بيانات حساسة. للعزل الحقيقي يلزم Firebase Authentication.
-   ============================================================ */
 
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
@@ -177,7 +171,7 @@ let U=null, P=null, D={}, ym=null, view='home', editId=null, F={w:'',t:'',q:''},
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3200)}
 const ref = p => db.ref('users/'+U.uid+(p?'/'+p:''));
 
-/* ---------- Auth (اسم مستخدم + كلمة مرور محفوظة في Realtime Database) ---------- */
+/* ---------- Auth ---------- */
 const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(x=>x.toString(16).padStart(2,'0')).join('');
 const uk=s=>s.trim().toLowerCase().replace(/[^a-z0-9_\-]/g,'');
 let off=null,setup=false;
@@ -217,7 +211,7 @@ async function doLogin(e){
 function start(k,p,t){
   if(off)off();
   U={uid:t||k};P={...p,key:k,as:t||null};D={};ym=null;view='home';
-  $('login').style.display='none';$('app').style.display='block';
+  $('login-wrap').style.display='none';$('app').style.display='block';
   const ad=p.role==='admin',sp=!!t;
   $('nu').style.display=ad&&!sp?'flex':'none';$('nr').style.display=ad?'flex':'none';$('ns').style.display=sp?'none':'flex';
   $('nst').textContent=ad?'دعم المستخدمين':'طلب دعم';
@@ -235,7 +229,7 @@ function start(k,p,t){
 }
 function logout(){SR={};
   if(off)off();off=null;U=null;D={};ym=null;view='home';
-  localStorage.removeItem('e2s');$('app').style.display='none';$('login').style.display='grid';$('lp').value='';init();
+  localStorage.removeItem('e2s');$('app').style.display='none';$('login-wrap').style.display='flex';$('lp').value='';init();
 }
 
 /* ---------- Calculations ---------- */
@@ -257,7 +251,6 @@ function calc(m,list){
 const isOpen = m => ((D.months||{})[m]||{}).status==='open';
 function latestClosedMonth(){return Object.keys(D.months||{}).filter(k=>D.months[k]?.status==='closed').sort().slice(-1)[0]||null}
 const canEditPeriod = m => isOpen(m)||(P?.role==='admin'&&latestClosedMonth()===m);
-const periodEditLabel = m => isOpen(m)?'مفتوحة':(canEditPeriod(m)?'مغلقة — أحدث فترة مغلقة ويمكن للأدمن تعديلها':'مغلقة — تعديلها محدود');
 const nextYM = m => {let [y,n]=m.split('-').map(Number);n++;if(n>12){n=1;y++}return y+'-'+String(n).padStart(2,'0')};
 
 /* ---------- Render ---------- */
@@ -314,7 +307,6 @@ function homeHTML(){
    <div class="c"><span>متوسط الصرف اليومي المتبقي</span><b>${avg===null?'—':fm(avg)}</b></div></div>
    <div class="sec">أرصدة المحافظ</div><div class="cards">${Object.entries(R).filter(([,r])=>r.active||r.book).map(([,r])=>`<div class="c wc"><span>${esc(r.name)}</span><b class="${cl(r.book)}">${fm(r.book)}</b></div>`).join('')}</div>`;
   const e=editId?L.find(t=>t.id===editId):null, act=ws.filter(w=>w.active!==false);
-  const dt=new Date(e?e.ts:Date.now()-new Date().getTimezoneOffset()*6e4*(e?0:1));
   const dv=e?new Date(e.ts-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16):new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16);
   const wo=sel=>act.map(w=>`<option value="${w.id}" ${sel===w.id?'selected':''}>${esc(w.name)}</option>`).join('');
   const form=o?`<div class="box"><h3>${e?'تعديل حركة':'حركة جديدة'}</h3><div class="grid">
@@ -339,7 +331,6 @@ function homeHTML(){
     <td>${o&&t.type!=='variance'?`<button onclick="editId='${t.id}';render();scrollTo(0,0)">تعديل</button> <button class="dng" onclick="delTx('${t.id}')">حذف</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="6" style="color:var(--mut)">لا توجد حركات مطابقة. أضف أول حركة من النموذج أعلاه.</td></tr>'}</table></div>`;
   return cards+chartsHTML()+form+`<div class="box" id="led"><h3>دفتر اليومية</h3>${filt}${tbl}</div>`;
 }
-const dsm=m=>m;
 function fhint(){
   const el=$('fav');if(!el||!ym)return;
   const t=$('ft').value,r=calc(ym,txs(ym).filter(x=>x.id!==editId))[$('fw').value],a=parseFloat($('fa').value)||0;
@@ -548,54 +539,52 @@ async function confirmClose(){
   catch(err){cerr('تعذر تأكيد الإقفال من قاعدة البيانات؛ لم نعتبر العملية ناجحة.');console.error(err)}
 }
 
-/* ---------- Excel export ---------- */
+/* ---------- Excel export (مُصلّح) ---------- */
 function exportXLSX(){
-  const R=calc(ym),L=txs(ym),mo=D.months[ym],cls=mo.closing||{};
-  let run=Object.values(R).reduce((s,r)=>s+r.open,0);
-  const J=[['التاريخ','الوقت','نوع الحركة','المحفظة / التحويل','المبلغ','الوصف / السبب','الرصيد التراكمي'],
-    ['','','رصيد افتتاحي','','','إجمالي الأرصدة الافتتاحية',run]];
-  const nm=id=>(D.wallets[id]||{}).name||'';
-  L.forEach(t=>{
-    const d=new Date(t.ts);
-    run+=t.type==='income'?+t.amt:t.type==='expense'?-t.amt:t.type==='variance'?+t.amt:0;
-    J.push([d.toLocaleDateString('en-GB'),d.toLocaleTimeString('en-GB'),TYPES[t.type],
-      t.type==='transfer'?nm(t.wid)+' ← '+nm(t.to):nm(t.wid),+t.amt,t.desc||'',Math.round(run*100)/100]);
-  });
-  const C=[['المحفظة','الرصيد الافتتاحي','إجمالي الداخل','إجمالي الخارج','الرصيد الدفتري','الرصيد الفعلي','فروق أرصدة','المرحّل للشهر التالي']];
-  Object.entries(R).forEach(([id,r])=>{const c=cls[id];
-    C.push([r.name,r.open,r.in,r.out,r.book,c?c.actual:'',c?c.diff:'',c?c.actual:'']);});
-  const wb=XLSX.utils.book_new(),w1=XLSX.utils.aoa_to_sheet(J),w2=XLSX.utils.aoa_to_sheet(C);
-  w1['!cols']=[{wch:12},{wch:10},{wch:16},{wch:28},{wch:12},{wch:30},{wch:16}];
-  w2['!cols']=Array(8).fill({wch:18});
-  w1['!views']=w2['!views']=[{RTL:true}];
-  XLSX.utils.book_append_sheet(wb,w1,'Journal');
-  XLSX.utils.book_append_sheet(wb,w2,'Reconciliation & Closing');
-  XLSX.writeFile(wb,'E2-Finance-'+ym+'.xlsx');
+  try{
+    if(!window.XLSX){return toast('مكتبة التصدير إلى Excel لم تُحمّل بعد؛ تحقق من الاتصال بالإنترنت');}
+    if(!ym||!(D.months||{})[ym]){return toast('لا يوجد شهر محدد للتصدير');}
+    const R=calc(ym),L=txs(ym),mo=(D.months||{})[ym]||{},cls=mo.closing||{};
+    let run=Object.values(R).reduce((s,r)=>s+(Number(r.open)||0),0);
+    const J=[['التاريخ','الوقت','نوع الحركة','المحفظة / التحويل','المبلغ','الوصف / السبب','الرصيد التراكمي'],
+      ['','','رصيد افتتاحي','','','إجمالي الأرصدة الافتتاحية',Math.round(run*100)/100]];
+    const nm=id=>((D.wallets||{})[id]||{}).name||'';
+    L.forEach(t=>{
+      const d=new Date(t.ts||Date.now());
+      const amt=Number(t.amt)||0;
+      run+=t.type==='income'?amt:t.type==='expense'?-amt:t.type==='variance'?amt:0;
+      J.push([
+        d.toLocaleDateString('en-GB'),
+        d.toLocaleTimeString('en-GB'),
+        TYPES[t.type]||t.type||'',
+        t.type==='transfer'?nm(t.wid)+' ← '+nm(t.to):nm(t.wid),
+        amt,
+        t.desc||'',
+        Math.round(run*100)/100
+      ]);
+    });
+    const C=[['المحفظة','الرصيد الافتتاحي','إجمالي الداخل','إجمالي الخارج','الرصيد الدفتري','الرصيد الفعلي','فروق أرصدة','المرحّل للشهر التالي']];
+    Object.entries(R).forEach(([id,r])=>{
+      const c=cls[id];
+      C.push([r.name,r.open,r.in,r.out,r.book,c?c.actual:'',c?c.diff:'',c?c.actual:'']);
+    });
+    const wb=XLSX.utils.book_new();
+    const w1=XLSX.utils.aoa_to_sheet(J);
+    const w2=XLSX.utils.aoa_to_sheet(C);
+    w1['!cols']=[{wch:12},{wch:10},{wch:16},{wch:28},{wch:12},{wch:30},{wch:16}];
+    w2['!cols']=Array.from({length:8},()=>({wch:18}));
+    wb.Workbook={Views:[{RTL:true},{RTL:true}]};
+    XLSX.utils.book_append_sheet(wb,w1,'Journal');
+    XLSX.utils.book_append_sheet(wb,w2,'Reconciliation & Closing');
+    XLSX.writeFile(wb,'E2-Finance-'+ym+'.xlsx');
+    toast('تم تصدير ملف Excel بنجاح');
+  }catch(err){
+    console.error('Excel export error:',err);
+    toast('حدث خطأ أثناء تصدير ملف Excel');
+  }
 }
 
-/* ---------- Periods: عرض الفترات وإعادة فتح شهر مغلق (للأدمن فقط) ---------- */
-let PU=null,PD={};
-async function loadPeriods(){
-  const t=PU||U.uid;
-  try{
-    if(P.role==='admin'&&!Object.keys(dirList).length)dirList=(await db.ref('users_directory').once('value')).val()||{};
-    PD=t===U.uid?D:((await db.ref('users/'+t).once('value')).val()||{});
-    if($('pc'))drawPeriods();
-  }catch(x){if($('pc'))$('pc').textContent='تعذر تحميل الفترات'}
-}
-function drawPeriods(){
-  const t=PU||U.uid,adm=P.role==='admin',own=t===U.uid,M=PD.months||{},ks=Object.keys(M).sort().reverse();
-  const rl=Object.values(PD.reopens||{}).sort((a,b)=>b.at-a.at),dt=x=>new Date(x).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'});
-  const sel=adm?`<div class="box"><label>المستخدم</label><select onchange="PU=this.value===U.uid?null:this.value;loadPeriods()">
-   ${Object.entries(dirList).filter(([,u])=>u.role!=='support').map(([id,u])=>`<option value="${id}" ${t===id?'selected':''}>${esc(u.name)} (${esc(id)})${id===U.uid?' — حسابي':''}</option>`).join('')}</select></div>`:'';
-  $('pc').innerHTML=sel+`<div class="box"><h3>الفترات الشهرية</h3><div class="tw"><table><tr><th>الشهر</th><th>الحالة</th><th>تاريخ الإغلاق</th><th></th></tr>
-  ${ks.map(k=>{const m=M[k],c=m.status==='closed';return `<tr><td><b>${k}</b></td><td><span class="badge ${c?'closed':'open'}">${c?'مغلق':'مفتوح'}</span></td>
-   <td>${m.closedAt?dt(m.closedAt):'—'}</td><td>${own?`<button onclick="ym='${k}';go('home')">عرض</button> `:''}${c&&adm?`<button class="dng" onclick="reopenMonth('${k}')">إعادة فتح</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="4" style="color:var(--mut)">لا توجد فترات بعد</td></tr>'}</table></div>
-  ${adm?'<p style="color:var(--mut);font-size:13px">إعادة الفتح تتطلب كتابة السبب، ومتاحة للشهر الأحدث فقط (الشهر التالي له يجب أن يكون مفتوحاً وبدون حركات).</p>':'<p style="color:var(--mut);font-size:13px">إعادة فتح شهر مغلق من صلاحيات الأدمن فقط.</p>'}</div>
-  <div class="box"><h3>سجل الإغلاق وإعادة الفتح</h3><div class="tw"><table><tr><th>التاريخ</th><th>الشهر</th><th>السبب</th><th>بواسطة</th></tr>
-  ${rl.map(r=>`<tr><td>${dt(r.at)}</td><td>${esc(r.ym)}</td><td style="white-space:normal">${esc(r.reason)}</td><td>${esc(r.byName)}</td></tr>`).join('')||'<tr><td colspan="4" style="color:var(--mut)">لم يُعاد فتح أي شهر</td></tr>'}</table></div></div>`;
-}
-/* ---------- Admin: users ---------- */
+/* ---------- Admin: users (إضافة زر حذف مستخدم) ---------- */
 function usersHTML(){
   return `<div class="box"><h3>إضافة مستخدم</h3><div class="grid">
   <div><label>الاسم</label><input id="un"></div><div><label>اسم المستخدم (إنجليزي)</label><input id="ue" autocapitalize="none"></div>
@@ -611,11 +600,29 @@ async function loadUsers(){
     $('ul').innerHTML=`<table><tr><th>الاسم</th><th>اسم المستخدم</th><th>الدور</th><th>الحالة</th><th></th></tr>`+
     Object.entries(dirList).map(([id,u])=>`<tr><td>${esc(u.name)}</td><td>${esc(id)}</td><td>${u.role==='admin'?'أدمن':'مستخدم'}</td>
     <td class="${u.status==='disabled'?'neg':'pos'}">${u.status==='disabled'?'معطّل':'نشط'}</td>
-    <td><button onclick="resetPw('${id}')">كلمة مرور جديدة</button> ${id===U.uid?'':`<button onclick="toggleUser('${id}')">${u.status==='disabled'?'تفعيل':'تعطيل'}</button>`}</td></tr>`).join('')+'</table>';
+    <td>
+      <button onclick="resetPw('${id}')">كلمة مرور جديدة</button>
+      ${id===U.uid?'':`<button onclick="toggleUser('${id}')">${u.status==='disabled'?'تفعيل':'تعطيل'}</button> <button class="dng" onclick="deleteUser('${id}')">حذف</button>`}
+    </td></tr>`).join('')+'</table>';
   }catch(x){$('ul').textContent='تعذر تحميل القائمة'}
 }
 async function toggleUser(id){
   await db.ref('users_directory/'+id+'/status').set(dirList[id].status==='disabled'?'active':'disabled');loadUsers();
+}
+async function deleteUser(id){
+  if(P.role!=='admin')return toast('للأدمن فقط');
+  if(!id||id===U.uid)return toast('لا يمكن حذف حسابك الحالي');
+  const targetUser=dirList[id];
+  if(!targetUser)return toast('المستخدم غير موجود');
+  if(!confirm(`هل أنت متأكد من حذف المستخدم «${targetUser.name || id}» (${id}) نهائياً؟`))return;
+  try{
+    await db.ref('users_directory/'+id).remove();
+    toast('تم حذف المستخدم');
+    loadUsers();
+  }catch(err){
+    console.error(err);
+    toast('تعذر حذف المستخدم');
+  }
 }
 async function resetPw(id){
   const pw=prompt('كلمة المرور الجديدة (6 أحرف فأكثر)');
@@ -633,6 +640,7 @@ async function addUser(){
     toast('تم إنشاء الحساب');render();
   }catch(x){toast('تعذر الإنشاء')}
 }
+
 /* ---------- Periods / reopen / support ---------- */
 const okUser=(p,h)=>p&&p.hash===h&&p.status!=='disabled';
 const canReopen=()=>P&&P.role==='admin';
@@ -665,7 +673,7 @@ function editPeriodMeta(m){
 }
 async function editPeriodBalances(m){
  if(P.role!=='admin'||latestClosedMonth()!==m)return toast('تعديل الأرصدة متاح لأحدث فترة مغلقة فقط');
- const R=calc(m),opening=(D.months[m]||{}).opening||{},changes={},why=(prompt('سبب تعديل الأرصدة (إجباري)')||'').trim();
+ const R=calc(m),changes={},why=(prompt('سبب تعديل الأرصدة (إجباري)')||'').trim();
  if(why.length<3)return toast('اكتب سبب التعديل');
  for(const [id,r] of Object.entries(R)){
   const raw=prompt('الرصيد الجديد المطلوب لمحفظة '+r.name+'\nالرصيد الدفتري الحالي: '+fm(r.book),String(r.book));
@@ -708,7 +716,7 @@ async function restoreRecycle(id){
   const up={};up['months/'+m]=x.snapshot.month;up['tx/'+m]=x.snapshot.transactions||{};up['recycleBin/'+id]=null;
   up['auditLog/'+ref().push().key]={...auditActor(),action:'استعادة فترة من سلة المحذوفات',period:m,recycleId:id,reason:'استعادة'};
   try{await ref().update(up);ym=m;toast('تمت استعادة الفترة وحركاتها بالكامل');render()}catch(e){toast('تعذرت الاستعادة')}
- }else if(x.type==='wallet'){if(D.wallets?.[x.originalId])return toast('توجد محفظة بنفس المعرف؛ لا يمكن الاستعادة فوقها');const up={};up['wallets/'+x.originalId]=x.wallet;up['recycleBin/'+id]=null;up['auditLog/'+ref().push().key]={...auditActor(),action:'استعادة محفظة من سلة المحذوفات',walletId:x.originalId,recycleId:id};try{await ref().update(up);toast('تمت استعادة المحفظة');render()}catch(e){toast('تعذرت استعادة المحفظة')}}else if(x.type==='transaction'){const m=x.originalPeriod;if(!D.months?.[m])return toast('الفترة الأصلية غير موجودة؛ استعد الفترة أولاً');if(D.tx?.[m]?.[x.originalId])return toast('توجد حركة بنفس المعرف؛ لا يمكن الاستعادة فوقها');const up={};up['tx/'+m+'/'+x.originalId]=x.transaction;up['recycleBin/'+id]=null;up['auditLog/'+ref().push().key]={...auditActor(),action:'استعادة حركة من سلة المحذوفات',period:m,transactionId:x.originalId,recycleId:id};try{await ref().update(up);toast('تمت استعادة الحركة');render()}catch(e){toast('تعذرت استعادة الحركة')}}else toast('نوع العنصر غير مدعوم للاستعادة حالياً');
+ }else if(x.type==='wallet'){if(D.wallets?.[x.originalId])return toast('توجد محفظة بنفس المعرف؛ لا يمكن الاستعادة فوقها');const up={};up['wallets/'+x.originalId]=x.wallet;up['recycleBin/'+id]=null;up['auditLog/'+ref().push().key]={...auditActor(),action:'استعادة محفظة من سلة المحذوفات',walletId:x.originalId,recycleId:id};try{await ref().update(up);toast('تمت استعادة المحفظة');render()}catch(e){toast('تعذرت الاستعادة')}}else if(x.type==='transaction'){const m=x.originalPeriod;if(!D.months?.[m])return toast('الفترة الأصلية غير موجودة؛ استعد الفترة أولاً');if(D.tx?.[m]?.[x.originalId])return toast('توجد حركة بنفس المعرف؛ لا يمكن الاستعادة فوقها');const up={};up['tx/'+m+'/'+x.originalId]=x.transaction;up['recycleBin/'+id]=null;up['auditLog/'+ref().push().key]={...auditActor(),action:'استعادة حركة من سلة المحذوفات',period:m,transactionId:x.originalId,recycleId:id};try{await ref().update(up);toast('تمت استعادة الحركة');render()}catch(e){toast('تعذرت الاستعادة')}}else toast('نوع العنصر غير مدعوم للاستعادة حالياً');
 }
 async function purgeRecycle(id){
  if(P.role!=='admin')return toast('للأدمن فقط');const x=D.recycleBin?.[id];if(!x)return;
@@ -734,7 +742,6 @@ async function reopenMonth(m){
   const base='users/'+target+'/',up={},closing=mo.closing||{},txMonth=(targetData.tx||{})[m]||{};
   Object.entries(txMonth).forEach(([id,x])=>{
     if(x.closeAdjustment===true&&x.closeFor===m){up[base+'tx/'+m+'/'+id]=null;return;}
-    // Legacy close adjustments had no marker. Match the exact closing difference per wallet.
     const c=closing[x.wid];
     if(x.type==='variance'&&x.desc==='فروق أرصدة'&&c&&Math.abs((Number(x.amt)||0)-(Number(c.diff)||0))<0.005){up[base+'tx/'+m+'/'+id]=null;}
   });
